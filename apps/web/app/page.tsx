@@ -32,25 +32,25 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-[#FAF9F6] p-6 md:p-12 flex flex-col md:grid md:grid-cols-2 gap-12 items-center max-w-7xl mx-auto">
-      <section className="relative">
+    <main className="min-h-screen bg-[#FAF9F6] px-4 py-6 sm:p-8 md:p-12 flex flex-col md:grid md:grid-cols-2 gap-8 md:gap-12 items-center max-w-7xl mx-auto overflow-x-hidden">
+      <section className="relative w-full">
         <div className="absolute -top-10 -left-10 w-32 h-32 bg-lavender rounded-full opacity-50 blur-3xl -z-10"></div>
 
-        <div className="inline-flex items-center gap-2 neo bg-mint px-4 py-2 font-black mb-8 -rotate-2">
+        <div className="inline-flex items-center gap-2 neo bg-mint px-3 sm:px-4 py-2 font-black mb-6 md:mb-8 -rotate-2 text-sm sm:text-base">
           <span className="text-xl">⚡</span> otaQku QUIZ
         </div>
 
-        <h1 className="text-6xl md:text-8xl font-black leading-none tracking-tighter uppercase italic">
+        <h1 className="text-5xl sm:text-6xl md:text-8xl font-black leading-none tracking-tighter uppercase italic wrap-break-word">
           Quiz<span className="text-pop">.</span><br />
           Analyze<span className="text-sky">.</span><br />
           Export<span className="text-sun">.</span>
         </h1>
 
-        <p className="text-xl md:text-2xl mt-8 max-w-lg font-bold leading-relaxed">
+        <p className="text-lg sm:text-xl md:text-2xl mt-6 md:mt-8 max-w-lg font-bold leading-relaxed">
           Level up your knowledge. Get <span className="underline decoration-pop decoration-4">detailed analysis</span> and pro-grade <span className="underline decoration-sky decoration-4">PDF reports</span> instantly.
         </p>
 
-        <div className="mt-10 flex gap-4 flex-wrap">
+        <div className="mt-8 md:mt-10 flex gap-3 sm:gap-4 flex-wrap">
           <div className="neo bg-white px-4 py-2 font-black text-sm uppercase">NextJS 15</div>
           <div className="neo bg-white px-4 py-2 font-black text-sm uppercase">NestJS</div>
           <div className="neo bg-white px-4 py-2 font-black text-sm uppercase">Postgres</div>
@@ -60,7 +60,7 @@ export default function Home() {
       <section className="w-full max-w-md relative">
         <div className="absolute inset-0 bg-black translate-x-3 translate-y-3 -z-10"></div>
 
-        <div className="neo bg-sun p-8 md:p-10 relative">
+        <div className="neo bg-sun p-5 sm:p-8 md:p-10 relative">
           <header className="flex gap-2 mb-8 bg-black p-1">
             <button
               className={`flex-1 py-3 font-black uppercase text-sm transition-all ${mode === 'login' ? 'bg-pop text-white -translate-x-0.5 -translate-y-0.5 shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]' : 'bg-transparent text-white'}`}

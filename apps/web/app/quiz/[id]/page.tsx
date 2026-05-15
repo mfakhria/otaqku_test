@@ -59,8 +59,8 @@ export default function QuizPage() {
 
   if (!started) {
     return (
-      <main className="min-h-screen bg-[#FAF9F6] p-6 md:p-10 max-w-5xl mx-auto text-[#111] flex items-center">
-        <section className="neo bg-sun p-8 md:p-10 w-full relative overflow-hidden">
+      <main className="min-h-screen bg-[#FAF9F6] px-4 py-6 sm:p-8 md:p-10 max-w-5xl mx-auto text-[#111] flex items-center overflow-x-hidden">
+        <section className="neo bg-sun p-5 sm:p-8 md:p-10 w-full relative overflow-hidden">
           <div className="relative z-10">
             <Link href="/dashboard" className="neo bg-white px-4 py-2 font-black hover:bg-yellow-50 transition-colors inline-block mb-8">
               ← BACK TO DASHBOARD
@@ -69,7 +69,7 @@ export default function QuizPage() {
             <span className="bg-black text-white px-3 py-1 font-black text-xs uppercase tracking-widest">
               READY CHECK
             </span>
-            <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tighter italic mt-4">
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tighter italic mt-4 wrap-break-word">
               {quiz.title}<span className="text-pop">.</span>
             </h1>
             <p className="text-xl font-bold max-w-2xl mt-5 leading-relaxed">
@@ -119,12 +119,12 @@ export default function QuizPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#FAF9F6] p-6 md:p-10 max-w-5xl mx-auto text-[#111]">
-      <header className="neo bg-sun p-6 mb-8 sticky top-4 z-20">
+    <main className="min-h-screen bg-[#FAF9F6] px-4 py-6 sm:p-8 md:p-10 max-w-5xl mx-auto text-[#111] overflow-x-hidden">
+      <header className="neo bg-sun p-4 md:p-6 mb-8 sticky top-2 md:top-4 z-20">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <Link href="/dashboard" className="font-black underline text-sm">← Dashboard</Link>
-            <h1 className="text-4xl font-black mt-2 uppercase tracking-tight">{quiz.title}</h1>
+            <h1 className="text-2xl sm:text-4xl font-black mt-2 uppercase tracking-tight wrap-break-word">{quiz.title}</h1>
           </div>
           <div className="neo bg-white p-4 min-w-48">
             <p className="font-black text-xs uppercase text-muted">Progress</p>
@@ -138,11 +138,11 @@ export default function QuizPage() {
 
       <div className="grid gap-8">
         {quiz.questions.map((question, index) => (
-          <section key={question.id} className="neo bg-white p-6 overflow-hidden">
+          <section key={question.id} className="neo bg-white p-4 md:p-6 overflow-hidden">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-5">
               <div>
                 <span className="bg-black text-white px-3 py-1 font-black text-xs uppercase">Question #{index + 1}</span>
-                <p className="font-black text-2xl mt-4 leading-tight">{question.text}</p>
+                <p className="font-black text-xl sm:text-2xl mt-4 leading-tight">{question.text}</p>
               </div>
               <div className="neo bg-lavender px-4 py-2 font-black text-sm whitespace-nowrap">
                 {question.points} PTS
@@ -186,12 +186,12 @@ export default function QuizPage() {
       </footer>
 
       {showSubmitConfirm && (
-        <div className="fixed inset-0 z-50 bg-black/60 p-6 flex items-center justify-center">
-          <section className="neo bg-sun p-6 md:p-8 max-w-xl w-full relative">
+        <div className="fixed inset-0 z-50 bg-black/60 px-4 py-6 flex items-center justify-center overflow-y-auto">
+          <section className="neo bg-sun p-5 md:p-8 max-w-xl w-full relative my-auto">
             <span className="bg-black text-white px-3 py-1 font-black text-xs uppercase tracking-widest">
               Final Confirmation
             </span>
-            <h2 className="text-4xl font-black uppercase tracking-tight mt-4">
+            <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tight mt-4">
               Are your answers correct?
             </h2>
             <p className="font-bold mt-3 leading-relaxed">

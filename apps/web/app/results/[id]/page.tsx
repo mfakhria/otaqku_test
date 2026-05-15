@@ -55,7 +55,7 @@ export default function ResultsPage() {
   );
 
   return (
-    <main className="min-h-screen bg-[#FAF9F6] p-6 md:p-10 max-w-6xl mx-auto text-[#111]">
+    <main className="min-h-screen bg-[#FAF9F6] px-4 py-6 sm:p-8 md:p-10 max-w-6xl mx-auto text-[#111] overflow-x-hidden">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
         <Link href="/dashboard" className="neo bg-white px-4 py-2 font-black hover:bg-yellow-50 transition-colors">
           ← BACK TO DASHBOARD
@@ -69,49 +69,49 @@ export default function ResultsPage() {
         </button>
       </div>
 
-      <section className="neo bg-sun p-8 mb-10 relative overflow-hidden">
+      <section className="neo bg-sun p-5 sm:p-8 mb-8 md:mb-10 relative overflow-hidden">
         <div className="relative z-10">
           <span className="bg-black text-white px-3 py-1 font-black text-xs uppercase tracking-widest">
             QUIZ COMPLETED
           </span>
-          <h1 className="text-5xl font-black mt-4 uppercase tracking-tighter italic">
+          <h1 className="text-4xl sm:text-5xl font-black mt-4 uppercase tracking-tighter italic wrap-break-word">
             {attempt.quiz.title}
           </h1>
           <p className="mt-2 font-bold text-black/70">
             Achieved on {new Date(attempt.createdAt).toLocaleDateString('id-ID', { dateStyle: 'full' })}
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
-            <div className="neo bg-white p-6 group">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 mt-8 md:mt-10">
+            <div className="neo bg-white p-4 md:p-6 group">
               <p className="text-xs font-black uppercase text-muted mb-1">Final Score</p>
               <p className="text-4xl font-black">{attempt.score}<span className="text-lg opacity-50">/{attempt.maxScore}</span></p>
             </div>
-            <div className="neo bg-white p-6">
+            <div className="neo bg-white p-4 md:p-6">
               <p className="text-xs font-black uppercase text-muted mb-1">Accuracy</p>
               <p className="text-4xl font-black text-pop">{attempt.percentage}%</p>
             </div>
-            <div className="neo bg-white p-6">
+            <div className="neo bg-white p-4 md:p-6">
               <p className="text-xs font-black uppercase text-muted mb-1">Performance Tier</p>
               <p className="text-4xl font-black text-mint uppercase">{attempt.tier}</p>
             </div>
           </div>
         </div>
-        <div className="absolute -right-10 -bottom-10 text-[12rem] font-black opacity-10 select-none pointer-events-none">
+        <div className="absolute -right-6 sm:-right-10 -bottom-8 sm:-bottom-10 text-[7rem] sm:text-[12rem] font-black opacity-10 select-none pointer-events-none">
           {attempt.percentage}%
         </div>
       </section>
 
       <div className="grid lg:grid-cols-2 gap-10">
         <section className="flex flex-col gap-8">
-          <div className="neo bg-white p-6 h-fit">
-            <h2 className="text-2xl font-black mb-6 uppercase border-b-4 border-black inline-block">
+          <div className="neo bg-white p-4 md:p-6 h-fit">
+            <h2 className="text-xl sm:text-2xl font-black mb-6 uppercase border-b-4 border-black inline-block">
               Category Breakdown
             </h2>
             <PerformanceChart data={attempt.categories} />
           </div>
 
-          <div className="neo bg-lavender p-6">
-            <h2 className="text-2xl font-black mb-4 uppercase">AI Insights</h2>
+          <div className="neo bg-lavender p-4 md:p-6">
+            <h2 className="text-xl sm:text-2xl font-black mb-4 uppercase">AI Insights</h2>
             <div className="space-y-4">
               <div className="bg-mint p-4 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
                 <p className="text-xs font-black uppercase opacity-60">Strength</p>
@@ -130,13 +130,13 @@ export default function ResultsPage() {
         </section>
 
         <section>
-          <h2 className="text-3xl font-black mb-6 uppercase italic">
+          <h2 className="text-2xl sm:text-3xl font-black mb-6 uppercase italic">
             Question Review<span className="text-pop">.</span>
           </h2>
           <div className="space-y-6">
             {attempt.answers.map((answer, idx) => (
               <article key={answer.id} className="neo bg-white overflow-hidden group">
-                <div className={`p-4 border-b-2 border-black flex justify-between items-center gap-4 ${answer.isCorrect ? 'bg-mint' : 'bg-pop'}`}>
+                <div className={`p-4 border-b-2 border-black flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 sm:gap-4 ${answer.isCorrect ? 'bg-mint' : 'bg-pop'}`}>
                   <span className="font-black">QUESTION #{idx + 1}</span>
                   <span className="bg-white px-2 py-1 text-xs font-black border-2 border-black">
                     {answer.isCorrect ? 'CORRECT' : 'INCORRECT'}
@@ -144,7 +144,7 @@ export default function ResultsPage() {
                 </div>
                 <div className="p-5">
                   <h3 className="font-bold text-lg mb-4">{answer.text}</h3>
-                  <div className="grid grid-cols-2 gap-4 text-sm mb-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm mb-4">
                     <div className="p-2 bg-gray-100 border-2 border-black">
                       <p className="text-[10px] font-black uppercase opacity-50">Your Answer</p>
                       <p className="font-bold">{answer.selectedOption}</p>
