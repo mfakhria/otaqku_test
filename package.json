@@ -1,0 +1,14 @@
+{
+  "name": "otaqku-quiz-report",
+  "private": true,
+  "workspaces": ["apps/api", "apps/web"],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w @otaqku/api\" \"npm run dev -w @otaqku/web\"",
+    "build": "npm run build -w @otaqku/api && npm run build -w @otaqku/web",
+    "test": "npm run test -w @otaqku/api",
+    "db:migrate": "npm run prisma:migrate -w @otaqku/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
