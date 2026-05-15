@@ -15,16 +15,23 @@ export default function QuizPage() {
   const [error, setError] = useState('');
   const [started, setStarted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [showSubmitConfirm, setShowSubmitConfirm] = useState(false);
 
   useEffect(() => { api<Quiz>(`/quizzes/${id}`).then(setQuiz).catch(() => (location.href = '/')); }, [id]);
 
-  async function submit() {
+  function requestSubmitConfirmation() {
     if (!quiz) return;
     setError('');
     if (Object.keys(answers).length !== quiz.questions.length) {
       setError('Answer all questions before batch submission.');
       return;
     }
+    setShowSubmitConfirm(true);
+  }
+
+  async function submit() {
+    if (!quiz) return;
+    setError('');
     setSubmitting(true);
     try {
       const result = await api<{ id: string }>(`/quizzes/${id}/submit`, {
@@ -171,12 +178,68 @@ export default function QuizPage() {
         <p className="font-black">Answered {answeredCount} of {quiz.questions.length} questions</p>
         <button
           className={`neo px-8 py-3 font-black uppercase transition-all disabled:cursor-not-allowed ${submitting ? 'bg-gray-300' : 'bg-mint hover:translate-x-1 hover:translate-y-1 hover:shadow-none'}`}
-          onClick={submit}
+          onClick={requestSubmitConfirmation}
           disabled={submitting}
         >
           {submitting ? 'Submitting...' : 'Submit All Answers'}
         </button>
       </footer>
+
+      {showSubmitConfirm && (
+        <div className="fixed inset-0 z-50 bg-black/60 p-6 flex items-center justify-center">
+          <section className="neo bg-sun p-6 md:p-8 max-w-xl w-full relative">
+            <span className="bg-black text-white px-3 py-1 font-black text-xs uppercase tracking-widest">
+              Final Confirmation
+            </span>
+            <h2 className="text-4xl font-black uppercase tracking-tight mt-4">
+              Are your answers correct?
+            </h2>
+            <p className="font-bold mt-3 leading-relaxed">
+              Pastikan semua jawaban sudah sesuai. Setelah submit, attempt akan disimpan dan kamu langsung diarahkan ke halaman hasil.
+            </p>
+
+            <div className="grid grid-cols-2 gap-4 mt-6">
+              <div className="neo bg-white p-4">
+                <p className="text-xs font-black uppercase text-muted">Answered</p>
+                <p className="text-3xl font-black">{answeredCount}/{quiz.questions.length}</p>
+              </div>
+              <div className="neo bg-mint p-4">
+                <p className="text-xs font-black uppercase text-muted">Progress</p>
+                <p className="text-3xl font-black">{progress}%</p>
+              </div>
+            </div>
+
+            <div className="neo bg-white p-4 mt-6 max-h-56 overflow-y-auto">
+              <h3 className="font-black uppercase mb-3">Answer Summary</h3>
+              <div className="grid gap-2">
+                {quiz.questions.map((question, index) => (
+                  <div key={question.id} className="flex justify-between gap-3 border-b-2 border-black/10 pb-2 text-sm font-bold">
+                    <span className="truncate">Q{index + 1}. {question.text}</span>
+                    <span className="font-black bg-lavender border-2 border-black px-2 py-0.5">{answers[question.id]}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-4 mt-6">
+              <button
+                className="neo bg-mint px-6 py-3 font-black uppercase hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all disabled:cursor-not-allowed disabled:bg-gray-300"
+                onClick={submit}
+                disabled={submitting}
+              >
+                {submitting ? 'Submitting...' : 'Yes, Submit Now'}
+              </button>
+              <button
+                className="neo bg-white px-6 py-3 font-black uppercase hover:bg-yellow-50 transition-colors"
+                onClick={() => setShowSubmitConfirm(false)}
+                disabled={submitting}
+              >
+                Review Again
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
     </main>
   );
 }
